@@ -14,7 +14,7 @@ export default function PropertyCard({ property, className = "" }: PropertyCardP
   }).format(property.price);
 
   return (
-    <article className={`bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${className}`}>
+    <article className={`bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col${className ? ` ${className}` : ''}`}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={property.imageUrl}

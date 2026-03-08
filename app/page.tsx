@@ -53,7 +53,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <span className="material-icons text-nordic-muted text-2xl group-focus-within:text-mosque transition-colors">search</span>
               </div>
               <input 
-                className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white:bg-white/10 transition-all text-lg" 
+                className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg" 
                 placeholder="Search by city, neighborhood, or address..." 
                 type="text" 
               />
@@ -81,7 +81,7 @@ export default async function Home({ searchParams }: HomeProps) {
               
               <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
               
-              <button className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5:bg-white/5 transition-colors">
+              <button className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors">
                 <span className="material-icons text-base">tune</span> Filters
               </button>
             </div>
@@ -114,8 +114,8 @@ export default async function Home({ searchParams }: HomeProps) {
             </div>
             <div className="hidden md:flex bg-white p-1 rounded-lg">
               <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">All</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark:text-white">Buy</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark:text-white">Rent</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Buy</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Rent</button>
             </div>
           </div>
 
