@@ -1,9 +1,40 @@
 import Navbar from "./components/Navbar";
 import FeaturedCard from "./components/FeaturedCard";
 import PropertyCard from "./components/PropertyCard";
-import { featuredProperties, marketProperties } from "./data/mockProperties";
+import Pagination from "./components/Pagination/Pagination";
+import { getFeaturedProperties, getMarketProperties } from "../lib/properties";
+import type { Property } from "../lib/properties";
 
-export default function Home() {
+interface HomeProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function Home({ searchParams }: HomeProps) {
+  const params = await searchParams;
+  const currentPage = Math.max(1, parseInt(params.page ?? "1", 10));
+
+  const [featuredProperties, marketResult] = await Promise.all([
+    getFeaturedProperties(),
+    getMarketProperties(currentPage),
+  ]);
+
+  const { data: marketProperties, totalPages } = marketResult;
+
+  // Adapt Supabase snake_case shape to the component prop shape expected by cards
+  const toCardProp = (p: Property) => ({
+    id: p.id,
+    title: p.title,
+    location: p.location,
+    price: p.price,
+    period: p.period ?? undefined,
+    beds: p.beds,
+    baths: p.baths,
+    area: p.area,
+    imageUrl: p.image_url,
+    tag: p.tag ?? undefined,
+    isRent: p.is_rent,
+  });
+
   return (
     <>
       <Navbar />
@@ -70,7 +101,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {featuredProperties.map((property) => (
-              <FeaturedCard key={property.id} property={property} />
+              <FeaturedCard key={property.id} property={toCardProp(property)} />
             ))}
           </div>
         </section>
@@ -89,26 +120,15 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {marketProperties.map((property, index) => {
-              let visibilityClass = "";
-              if (index === 4) visibilityClass = "hidden xl:flex";
-              if (index === 5) visibilityClass = "hidden lg:flex";
-
-              return (
-                <PropertyCard 
-                  key={property.id} 
-                  property={property} 
-                  className={visibilityClass} 
-                />
-              );
-            })}
+            {marketProperties.map((property) => (
+              <PropertyCard 
+                key={property.id} 
+                property={toCardProp(property)} 
+              />
+            ))}
           </div>
 
-          <div className="mt-12 text-center">
-            <button className="px-8 py-3 bg-white border border-nordic-dark/10 hover:border-mosque hover:text-mosque text-nordic-dark font-medium rounded-lg transition-all hover:shadow-md">
-              Load more properties
-            </button>
-          </div>
+          <Pagination currentPage={currentPage} totalPages={totalPages} />
         </section>
       </main>
     </>

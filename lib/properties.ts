@@ -1,0 +1,72 @@
+import { supabase } from "./supabase";
+
+export interface Property {
+  id: string;
+  title: string;
+  location: string;
+  price: number;
+  period: string | null;
+  beds: number;
+  baths: number;
+  area: number;
+  image_url: string;
+  tag: string | null;
+  is_rent: boolean;
+  is_featured: boolean;
+  created_at: string;
+}
+
+export interface PaginatedResult {
+  data: Property[];
+  count: number;
+  totalPages: number;
+  currentPage: number;
+}
+
+export const PAGE_SIZE = 8;
+
+/** Fetch all featured properties (is_featured = true) */
+export async function getFeaturedProperties(): Promise<Property[]> {
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*")
+    .eq("is_featured", true)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Error fetching featured properties:", error.message);
+    return [];
+  }
+
+  return data ?? [];
+}
+
+/** Fetch paginated market properties (is_featured = false) */
+export async function getMarketProperties(
+  page: number = 1
+): Promise<PaginatedResult> {
+  const from = (page - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+
+  const { data, error, count } = await supabase
+    .from("properties")
+    .select("*", { count: "exact" })
+    .eq("is_featured", false)
+    .order("created_at", { ascending: true })
+    .range(from, to);
+
+  if (error) {
+    console.error("Error fetching market properties:", error.message);
+    return { data: [], count: 0, totalPages: 0, currentPage: page };
+  }
+
+  const total = count ?? 0;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+
+  return {
+    data: data ?? [],
+    count: total,
+    totalPages,
+    currentPage: page,
+  };
+}

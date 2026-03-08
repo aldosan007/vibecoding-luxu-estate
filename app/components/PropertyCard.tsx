@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Property } from "../data/mockProperties";
+import { Property } from "../types/property";
 
 interface PropertyCardProps {
   property: Property;
