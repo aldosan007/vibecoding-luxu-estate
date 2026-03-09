@@ -9,8 +9,7 @@ export interface Property {
   beds: number;
   baths: number;
   area: number;
-  image_url: string;
-  images: string[] | null;
+  images: string[];
   slug: string | null;
   lat: number | null;
   lng: number | null;

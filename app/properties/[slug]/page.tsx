@@ -29,8 +29,8 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
     notFound();
   }
 
-  // Ensure images array has at least one image
-  const images = property.images?.length ? property.images : [property.image_url];
+  // images is always a non-empty array now
+  const images = property.images;
 
   return (
     <>

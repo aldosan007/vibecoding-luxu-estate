@@ -30,7 +30,7 @@ export default async function Home({ searchParams }: HomeProps) {
     beds: p.beds,
     baths: p.baths,
     area: p.area,
-    imageUrl: p.image_url,
+    images: p.images,
     slug: p.slug ?? undefined,
     tag: p.tag ?? undefined,
     isRent: p.is_rent,

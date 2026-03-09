@@ -8,8 +8,8 @@ export interface Property {
   beds: number;
   baths: number;
   area: number;
-  imageUrl: string;
-  images?: string[];
+  /** First image used as thumbnail in cards */
+  images: string[];
   slug?: string;
   lat?: number;
   lng?: number;

@@ -21,7 +21,7 @@ export default function PropertyCard({ property, className = "" }: PropertyCardP
       <article className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image
-            src={property.imageUrl}
+            src={property.images[0]}
             alt={property.title}
             className="object-cover transition-transform duration-500 group-hover:scale-110"
             fill

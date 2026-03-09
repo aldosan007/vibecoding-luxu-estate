@@ -20,7 +20,7 @@ export default function FeaturedCard({ property }: FeaturedCardProps) {
       <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white cursor-pointer transition-all duration-300 hover:shadow-lg">
         <div className="aspect-[4/3] w-full overflow-hidden relative">
           <Image
-            src={property.imageUrl}
+            src={property.images[0]}
             alt={property.title}
             className="object-cover transition-transform duration-700 group-hover:scale-105"
             fill
