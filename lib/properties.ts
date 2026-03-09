@@ -10,6 +10,10 @@ export interface Property {
   baths: number;
   area: number;
   image_url: string;
+  images: string[] | null;
+  slug: string | null;
+  lat: number | null;
+  lng: number | null;
   tag: string | null;
   is_rent: boolean;
   is_featured: boolean;
@@ -69,4 +73,20 @@ export async function getMarketProperties(
     totalPages,
     currentPage: page,
   };
+}
+
+/** Fetch property by slug */
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*")
+    .eq("slug", slug)
+    .single();
+
+  if (error) {
+    console.error(`Error fetching property by slug (${slug}):`, error.message);
+    return null;
+  }
+
+  return data;
 }

@@ -9,6 +9,10 @@ export interface Property {
   baths: number;
   area: number;
   imageUrl: string;
+  images?: string[];
+  slug?: string;
+  lat?: number;
+  lng?: number;
   tag?: string;
   isRent?: boolean;
 }
