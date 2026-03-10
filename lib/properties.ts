@@ -44,19 +44,57 @@ export async function getFeaturedProperties(): Promise<Property[]> {
   return data ?? [];
 }
 
-/** Fetch paginated market properties (is_featured = false) */
+/** Fetch paginated market properties (is_featured = false) with filters */
 export async function getMarketProperties(
-  page: number = 1
+  page: number = 1,
+  filters?: {
+    q?: string;
+    tag?: string;
+    location?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    type?: string;
+    beds?: string;
+    baths?: string;
+  }
 ): Promise<PaginatedResult> {
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  const { data, error, count } = await supabase
+  let query = supabase
     .from("properties")
     .select("*", { count: "exact" })
     .eq("is_featured", false)
-    .order("created_at", { ascending: true })
-    .range(from, to);
+    .order("created_at", { ascending: true });
+
+  if (filters) {
+    if (filters.q) {
+      query = query.or(`title.ilike.%${filters.q}%,location.ilike.%${filters.q}%`);
+    }
+    if (filters.tag && filters.tag !== 'All') {
+      query = query.eq('tag', filters.tag);
+    }
+    if (filters.location) {
+      query = query.ilike('location', `%${filters.location}%`);
+    }
+    if (filters.minPrice) {
+      query = query.gte('price', parseInt(filters.minPrice));
+    }
+    if (filters.maxPrice) {
+      query = query.lte('price', parseInt(filters.maxPrice));
+    }
+    if (filters.type && filters.type !== 'Any Type') {
+      query = query.eq('tag', filters.type);
+    }
+    if (filters.beds) {
+      query = query.gte('beds', parseInt(filters.beds));
+    }
+    if (filters.baths) {
+      query = query.gte('baths', parseInt(filters.baths));
+    }
+  }
+
+  const { data, error, count } = await query.range(from, to);
 
   if (error) {
     console.error("Error fetching market properties:", error.message);
