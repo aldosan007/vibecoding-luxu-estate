@@ -9,15 +9,14 @@ export default function SearchFilters() {
   const searchParams = useSearchParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [tag, setTag] = useState(searchParams.get("tag") || "All");
+  const currentTag = searchParams.get("tag") || "All";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    updateParams({ q: query, tag: tag === "All" ? undefined : tag });
+    updateParams({ q: query, tag: currentTag === "All" ? undefined : currentTag });
   };
 
   const handleTagClick = (newTag: string) => {
-    setTag(newTag);
     updateParams({ q: query, tag: newTag === "All" ? undefined : newTag });
   };
 
@@ -60,7 +59,7 @@ export default function SearchFilters() {
             type="button"
             onClick={() => handleTagClick(t)}
             className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${
-              tag === t 
+              currentTag === t 
                 ? "bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10 hover:-translate-y-0.5" 
                 : "bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5"
             }`}
