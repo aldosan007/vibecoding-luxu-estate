@@ -3,12 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Property } from "../types/property";
+import { useTranslations } from "next-intl";
 
 interface FeaturedCardProps {
   property: Property;
 }
 
 export default function FeaturedCard({ property }: FeaturedCardProps) {
+  const t = useTranslations("featuredCard");
+
   const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -55,10 +58,10 @@ export default function FeaturedCard({ property }: FeaturedCardProps) {
           </div>
           <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5">
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">king_bed</span> {property.beds} Beds
+              <span className="material-icons text-lg">king_bed</span> {property.beds} {t("beds")}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">bathtub</span> {property.baths} Baths
+              <span className="material-icons text-lg">bathtub</span> {property.baths} {t("baths")}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
               <span className="material-icons text-lg">square_foot</span> {property.area.toLocaleString()} m²

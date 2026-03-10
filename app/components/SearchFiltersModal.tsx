@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export interface FilterState {
   location: string;
@@ -20,9 +21,9 @@ interface Props {
 }
 
 export default function SearchFiltersModal({ isOpen, onClose, initialFilters, onApply }: Props) {
+  const t = useTranslations("searchFiltersModal");
   const [filters, setFilters] = useState<FilterState>(initialFilters);
 
-  // Sync state if modal is reopened with new URL params
   useEffect(() => {
     if (isOpen) {
       setFilters(initialFilters);
@@ -41,13 +42,23 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
   };
 
   const amenitiesList = [
-    { id: "pool", label: "Swimming Pool", icon: "pool" },
-    { id: "gym", label: "Gym", icon: "fitness_center" },
-    { id: "parking", label: "Parking", icon: "local_parking" },
-    { id: "ac", label: "Air Conditioning", icon: "ac_unit" },
-    { id: "wifi", label: "High-speed Wifi", icon: "wifi" },
-    { id: "patio", label: "Patio / Terrace", icon: "deck" },
+    { id: "pool", label: t("pool"), icon: "pool" },
+    { id: "gym", label: t("gym"), icon: "fitness_center" },
+    { id: "parking", label: t("parking"), icon: "local_parking" },
+    { id: "ac", label: t("ac"), icon: "ac_unit" },
+    { id: "wifi", label: t("wifi"), icon: "wifi" },
+    { id: "patio", label: t("patio"), icon: "deck" },
   ];
+
+  const defaultFilters: FilterState = {
+    location: '',
+    minPrice: '',
+    maxPrice: '',
+    type: '',
+    beds: '1',
+    baths: '1',
+    amenities: [],
+  };
 
   return (
     <>
@@ -56,7 +67,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
         <main className="pointer-events-auto relative w-full max-w-2xl bg-white rounded-xl shadow-2xl flex flex-col max-h-[90vh]">
           
           <header className="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-white rounded-t-xl sticky top-0 z-30">
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Filters</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t("title")}</h1>
             <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500">
               <span className="material-icons">close</span>
             </button>
@@ -65,14 +76,14 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
           <div className="flex-1 overflow-y-auto no-scrollbar p-8 space-y-10">
             
             <section>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Location</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">{t("location")}</label>
               <div className="relative group">
                 <span className="material-icons absolute left-4 top-3.5 text-gray-400 group-focus-within:text-mosque transition-colors">location_on</span>
                 <input 
                   value={filters.location}
                   onChange={(e) => setFilters(f => ({ ...f, location: e.target.value }))}
                   className="w-full pl-12 pr-4 py-3 bg-[#f5f8f6] border-0 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-mosque focus:bg-white transition-all shadow-sm" 
-                  placeholder="City, neighborhood, or address" 
+                  placeholder={t("locationPlaceholder")} 
                   type="text" 
                 />
               </div>
@@ -80,12 +91,12 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
 
             <section>
               <div className="flex justify-between items-end mb-4">
-                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Price Range</label>
+                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{t("priceRange")}</label>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#f5f8f6] p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Min Price</label>
+                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t("minPrice")}</label>
                   <div className="flex items-center">
                     <span className="text-gray-400 mr-1">$</span>
                     <input 
@@ -98,7 +109,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
                   </div>
                 </div>
                 <div className="bg-[#f5f8f6] p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
-                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">Max Price</label>
+                  <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">{t("maxPrice")}</label>
                   <div className="flex items-center">
                     <span className="text-gray-400 mr-1">$</span>
                     <input 
@@ -106,7 +117,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
                       onChange={(e) => setFilters(f => ({ ...f, maxPrice: e.target.value }))}
                       className="w-full bg-transparent border-0 p-0 text-gray-900 font-medium focus:ring-0 text-sm" 
                       type="number" 
-                      placeholder="Any"
+                      placeholder={t("maxPricePlaceholder")}
                     />
                   </div>
                 </div>
@@ -115,20 +126,20 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
 
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Property Type</label>
+                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">{t("propertyType")}</label>
                 <div className="relative">
                   <select 
                     value={filters.type}
                     onChange={(e) => setFilters(f => ({ ...f, type: e.target.value }))}
                     className="w-full bg-[#f5f8f6] border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 appearance-none focus:ring-2 focus:ring-mosque cursor-pointer"
                   >
-                    <option>Any Type</option>
-                    <option>House</option>
-                    <option>Apartment</option>
-                    <option>Condo</option>
-                    <option>Townhouse</option>
-                    <option>Villa</option>
-                    <option>Penthouse</option>
+                    <option value="">{t("anyType")}</option>
+                    <option value="House">{t("house")}</option>
+                    <option value="Apartment">{t("apartment")}</option>
+                    <option value="Condo">{t("condo")}</option>
+                    <option value="Townhouse">{t("townhouse")}</option>
+                    <option value="Villa">{t("villa")}</option>
+                    <option value="Penthouse">{t("penthouse")}</option>
                   </select>
                   <span className="material-icons absolute right-3 top-3 text-gray-400 pointer-events-none">expand_more</span>
                 </div>
@@ -136,7 +147,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
 
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-900">Bedrooms</span>
+                  <span className="text-sm font-medium text-gray-900">{t("bedrooms")}</span>
                   <div className="flex items-center space-x-3 bg-[#f5f8f6] rounded-full p-1">
                     <button 
                       onClick={() => setFilters(f => ({ ...f, beds: String(Math.max(1, parseInt(f.beds || "1") - 1)) }))}
@@ -155,7 +166,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-900">Bathrooms</span>
+                  <span className="text-sm font-medium text-gray-900">{t("bathrooms")}</span>
                   <div className="flex items-center space-x-3 bg-[#f5f8f6] rounded-full p-1">
                     <button 
                       onClick={() => setFilters(f => ({ ...f, baths: String(Math.max(1, parseInt(f.baths || "1") - 1)) }))}
@@ -176,7 +187,7 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
             </section>
 
             <section>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Amenities & Features</label>
+              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">{t("amenities")}</label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {amenitiesList.map((amenity) => {
                   const isActive = filters.amenities.includes(amenity.id);
@@ -211,16 +222,16 @@ export default function SearchFiltersModal({ isOpen, onClose, initialFilters, on
 
           <footer className="bg-white border-t border-gray-100 px-8 py-6 sticky bottom-0 z-30 flex items-center justify-between rounded-b-xl">
             <button 
-              onClick={() => setFilters({ location: '', minPrice: '', maxPrice: '', type: 'Any Type', beds: '1', baths: '1', amenities: [] })}
+              onClick={() => setFilters(defaultFilters)}
               className="text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors underline decoration-gray-300 underline-offset-4"
             >
-              Clear all filters
+              {t("clearAll")}
             </button>
             <button 
               onClick={() => onApply(filters)}
               className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95"
             >
-              Apply Filters
+              {t("apply")}
               <span className="material-icons text-sm">arrow_forward</span>
             </button>
           </footer>

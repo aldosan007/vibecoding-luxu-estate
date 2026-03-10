@@ -1,0 +1,96 @@
+{
+  "navbar": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "sell": "Sell",
+    "savedHomes": "Saved Homes"
+  },
+  "home": {
+    "heroTitle": "Find your",
+    "heroHighlight": "sanctuary",
+    "featuredTitle": "Featured Collections",
+    "featuredSubtitle": "Curated properties for the discerning eye.",
+    "viewAll": "View all",
+    "marketTitle": "New in Market",
+    "marketSubtitle": "Fresh opportunities added this week.",
+    "filterAll": "All",
+    "filterBuy": "Buy",
+    "filterRent": "Rent"
+  },
+  "searchFilters": {
+    "placeholder": "Search by city, neighborhood, or address...",
+    "search": "Search",
+    "filters": "Filters",
+    "all": "All",
+    "house": "House",
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "penthouse": "Penthouse"
+  },
+  "searchFiltersModal": {
+    "title": "Filters",
+    "location": "Location",
+    "locationPlaceholder": "City, neighborhood, or address",
+    "priceRange": "Price Range",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "maxPricePlaceholder": "Any",
+    "propertyType": "Property Type",
+    "anyType": "Any Type",
+    "house": "House",
+    "apartment": "Apartment",
+    "condo": "Condo",
+    "townhouse": "Townhouse",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "amenities": "Amenities & Features",
+    "pool": "Swimming Pool",
+    "gym": "Gym",
+    "parking": "Parking",
+    "ac": "Air Conditioning",
+    "wifi": "High-speed Wifi",
+    "patio": "Patio / Terrace",
+    "clearAll": "Clear all filters",
+    "apply": "Apply Filters"
+  },
+  "propertyCard": {
+    "forRent": "FOR RENT",
+    "forSale": "FOR SALE"
+  },
+  "featuredCard": {
+    "beds": "Beds",
+    "baths": "Baths"
+  },
+  "propertyDetails": {
+    "propertyFeatures": "Property Features",
+    "squareMeters": "Square Meters",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "garage": "Garage",
+    "aboutHome": "About this home",
+    "amenities": "Amenities",
+    "estimatedPayment": "Estimated Payment",
+    "startingFrom": "Starting from",
+    "withDownPayment": "with 20% down",
+    "calculateMortgage": "Calculate Mortgage",
+    "scheduleVisit": "Schedule Visit",
+    "contactAgent": "Contact Agent",
+    "topRatedAgent": "Top Rated Agent",
+    "agentName": "Agent Name",
+    "perMonth": "/mo",
+    "amenityList": {
+      "smartHome": "Smart Home System",
+      "pool": "Swimming Pool",
+      "hvac": "Central Heating & Cooling",
+      "ev": "Electric Vehicle Charging",
+      "gym": "Private Gym",
+      "wineCellar": "Wine Cellar"
+    },
+    "description1": "Enjoy the finest in {location} with this breathtaking {title}. Designed with an emphasis on indoor-outdoor living, the residence features high-quality materials and abundant natural light.",
+    "description2": "The open-concept kitchen is equipped with top-of-the-line appliances and custom cabinetry. Retreat to the primary suite, a sanctuary of relaxation with a spa-inspired bath.",
+    "footer": "© 2025 LuxeEstate Inc. All rights reserved.",
+    "socialLinks": "Social Links"
+  }
+}

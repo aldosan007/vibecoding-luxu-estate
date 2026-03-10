@@ -5,6 +5,7 @@ import Pagination from "./components/Pagination/Pagination";
 import SearchFilters from "./components/SearchFilters";
 import { getFeaturedProperties, getMarketProperties } from "../lib/properties";
 import type { Property } from "../lib/properties";
+import { getTranslations } from "next-intl/server";
 
 interface HomeProps {
   searchParams: Promise<{ 
@@ -23,6 +24,7 @@ interface HomeProps {
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
   const currentPage = Math.max(1, parseInt(params.page ?? "1", 10));
+  const t = await getTranslations("home");
 
   const isFilterApplied = Boolean(
     params.q || params.tag || params.location || params.minPrice || params.maxPrice || params.type || params.beds || params.baths
@@ -67,8 +69,8 @@ export default async function Home({ searchParams }: HomeProps) {
         <section className="py-12 md:py-16">
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
-              Find your <span className="relative inline-block">
-                <span className="relative z-10 font-medium">sanctuary</span>
+              {t("heroTitle")} <span className="relative inline-block">
+                <span className="relative z-10 font-medium">{t("heroHighlight")}</span>
                 <span className="absolute bottom-2 left-0 w-full h-3 bg-mosque/20 -rotate-1 z-0"></span>
               </span>.
             </h1>
@@ -81,11 +83,11 @@ export default async function Home({ searchParams }: HomeProps) {
           <section className="mb-16">
             <div className="flex items-end justify-between mb-8">
               <div>
-                <h2 className="text-2xl font-light text-nordic-dark">Featured Collections</h2>
-                <p className="text-nordic-muted mt-1 text-sm">Curated properties for the discerning eye.</p>
+                <h2 className="text-2xl font-light text-nordic-dark">{t("featuredTitle")}</h2>
+                <p className="text-nordic-muted mt-1 text-sm">{t("featuredSubtitle")}</p>
               </div>
               <a className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity" href="#">
-                View all <span className="material-icons text-sm">arrow_forward</span>
+                {t("viewAll")} <span className="material-icons text-sm">arrow_forward</span>
               </a>
             </div>
 
@@ -100,13 +102,13 @@ export default async function Home({ searchParams }: HomeProps) {
         <section>
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="text-2xl font-light text-nordic-dark">New in Market</h2>
-              <p className="text-nordic-muted mt-1 text-sm">Fresh opportunities added this week.</p>
+              <h2 className="text-2xl font-light text-nordic-dark">{t("marketTitle")}</h2>
+              <p className="text-nordic-muted mt-1 text-sm">{t("marketSubtitle")}</p>
             </div>
             <div className="hidden md:flex bg-white p-1 rounded-lg">
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">All</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Buy</button>
-              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">Rent</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">{t("filterAll")}</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{t("filterBuy")}</button>
+              <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">{t("filterRent")}</button>
             </div>
           </div>
 

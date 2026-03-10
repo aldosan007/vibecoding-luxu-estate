@@ -1,0 +1,96 @@
+{
+  "navbar": {
+    "buy": "Acheter",
+    "rent": "Louer",
+    "sell": "Vendre",
+    "savedHomes": "Maisons Sauvegardées"
+  },
+  "home": {
+    "heroTitle": "Trouvez votre",
+    "heroHighlight": "sanctuaire",
+    "featuredTitle": "Collections en Vedette",
+    "featuredSubtitle": "Des propriétés sélectionnées pour un œil exigeant.",
+    "viewAll": "Voir tout",
+    "marketTitle": "Nouveau sur le Marché",
+    "marketSubtitle": "Nouvelles opportunités ajoutées cette semaine.",
+    "filterAll": "Tout",
+    "filterBuy": "Acheter",
+    "filterRent": "Louer"
+  },
+  "searchFilters": {
+    "placeholder": "Recherchez par ville, quartier ou adresse...",
+    "search": "Rechercher",
+    "filters": "Filtres",
+    "all": "Tout",
+    "house": "Maison",
+    "apartment": "Appartement",
+    "villa": "Villa",
+    "penthouse": "Penthouse"
+  },
+  "searchFiltersModal": {
+    "title": "Filtres",
+    "location": "Emplacement",
+    "locationPlaceholder": "Ville, quartier ou adresse",
+    "priceRange": "Fourchette de Prix",
+    "minPrice": "Prix Minimum",
+    "maxPrice": "Prix Maximum",
+    "maxPricePlaceholder": "Tout prix",
+    "propertyType": "Type de Bien",
+    "anyType": "Tout Type",
+    "house": "Maison",
+    "apartment": "Appartement",
+    "condo": "Copropriété",
+    "townhouse": "Maison de Ville",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "bedrooms": "Chambres",
+    "bathrooms": "Salles de bain",
+    "amenities": "Équipements et Caractéristiques",
+    "pool": "Piscine",
+    "gym": "Salle de Sport",
+    "parking": "Stationnement",
+    "ac": "Climatisation",
+    "wifi": "Wifi Haut Débit",
+    "patio": "Patio / Terrasse",
+    "clearAll": "Effacer tous les filtres",
+    "apply": "Appliquer les Filtres"
+  },
+  "propertyCard": {
+    "forRent": "À LOUER",
+    "forSale": "À VENDRE"
+  },
+  "featuredCard": {
+    "beds": "Chambres",
+    "baths": "Salles de bain"
+  },
+  "propertyDetails": {
+    "propertyFeatures": "Caractéristiques du Bien",
+    "squareMeters": "Mètres Carrés",
+    "bedrooms": "Chambres",
+    "bathrooms": "Salles de bain",
+    "garage": "Garage",
+    "aboutHome": "À propos de ce bien",
+    "amenities": "Équipements",
+    "estimatedPayment": "Paiement Estimé",
+    "startingFrom": "À partir de",
+    "withDownPayment": "avec 20% d'apport",
+    "calculateMortgage": "Calculer le Crédit",
+    "scheduleVisit": "Planifier une Visite",
+    "contactAgent": "Contacter l'Agent",
+    "topRatedAgent": "Agent Mieux Noté",
+    "agentName": "Nom de l'Agent",
+    "perMonth": "/mois",
+    "amenityList": {
+      "smartHome": "Système de Maison Intelligente",
+      "pool": "Piscine",
+      "hvac": "Chauffage et Climatisation Central",
+      "ev": "Recharge pour Véhicules Électriques",
+      "gym": "Salle de Sport Privée",
+      "wineCellar": "Cave à Vins"
+    },
+    "description1": "Profitez du meilleur de {location} avec cet impressionnant {title}. Conçue en mettant l’accent sur la vie intérieure-extérieure, la résidence dispose de matériaux de haute qualité et d’une lumière naturelle abondante.",
+    "description2": "La cuisine ouverte est équipée d’appareils haut de gamme et de placards sur mesure. Retirez-vous dans la suite principale, un sanctuaire de relaxation avec une salle de bain inspirée du spa.",
+    "footer": "© 2025 LuxeEstate Inc. Tous droits réservés.",
+    "socialLinks": "Réseaux Sociaux"
+  }
+}

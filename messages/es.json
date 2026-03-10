@@ -1,0 +1,96 @@
+{
+  "navbar": {
+    "buy": "Comprar",
+    "rent": "Alquilar",
+    "sell": "Vender",
+    "savedHomes": "Casas Guardadas"
+  },
+  "home": {
+    "heroTitle": "Encuentra tu",
+    "heroHighlight": "santuario",
+    "featuredTitle": "Colecciones Destacadas",
+    "featuredSubtitle": "Propiedades seleccionadas para el ojo exigente.",
+    "viewAll": "Ver todo",
+    "marketTitle": "Nuevo en el Mercado",
+    "marketSubtitle": "Oportunidades frescas añadidas esta semana.",
+    "filterAll": "Todo",
+    "filterBuy": "Comprar",
+    "filterRent": "Alquilar"
+  },
+  "searchFilters": {
+    "placeholder": "Busca por ciudad, vecindario o dirección...",
+    "search": "Buscar",
+    "filters": "Filtros",
+    "all": "Todo",
+    "house": "Casa",
+    "apartment": "Apartamento",
+    "villa": "Villa",
+    "penthouse": "Ático"
+  },
+  "searchFiltersModal": {
+    "title": "Filtros",
+    "location": "Ubicación",
+    "locationPlaceholder": "Ciudad, vecindario o dirección",
+    "priceRange": "Rango de Precio",
+    "minPrice": "Precio Mínimo",
+    "maxPrice": "Precio Máximo",
+    "maxPricePlaceholder": "Cualquiera",
+    "propertyType": "Tipo de Propiedad",
+    "anyType": "Cualquier Tipo",
+    "house": "Casa",
+    "apartment": "Apartamento",
+    "condo": "Condominio",
+    "townhouse": "Adosado",
+    "villa": "Villa",
+    "penthouse": "Ático",
+    "bedrooms": "Habitaciones",
+    "bathrooms": "Baños",
+    "amenities": "Comodidades y Características",
+    "pool": "Piscina",
+    "gym": "Gimnasio",
+    "parking": "Estacionamiento",
+    "ac": "Aire Acondicionado",
+    "wifi": "Wifi de Alta Velocidad",
+    "patio": "Patio / Terraza",
+    "clearAll": "Limpiar todos los filtros",
+    "apply": "Aplicar Filtros"
+  },
+  "propertyCard": {
+    "forRent": "EN ALQUILER",
+    "forSale": "EN VENTA"
+  },
+  "featuredCard": {
+    "beds": "Camas",
+    "baths": "Baños"
+  },
+  "propertyDetails": {
+    "propertyFeatures": "Características de la Propiedad",
+    "squareMeters": "Metros Cuadrados",
+    "bedrooms": "Habitaciones",
+    "bathrooms": "Baños",
+    "garage": "Garaje",
+    "aboutHome": "Sobre esta propiedad",
+    "amenities": "Comodidades",
+    "estimatedPayment": "Pago Estimado",
+    "startingFrom": "Desde",
+    "withDownPayment": "con el 20% de entrada",
+    "calculateMortgage": "Calcular Hipoteca",
+    "scheduleVisit": "Programar Visita",
+    "contactAgent": "Contactar Agente",
+    "topRatedAgent": "Agente Mejor Valorado",
+    "agentName": "Nombre del Agente",
+    "perMonth": "/mes",
+    "amenityList": {
+      "smartHome": "Sistema de Hogar Inteligente",
+      "pool": "Piscina",
+      "hvac": "Calefacción y Refrigeración Central",
+      "ev": "Carga para Vehículos Eléctricos",
+      "gym": "Gimnasio Privado",
+      "wineCellar": "Bodega de Vinos"
+    },
+    "description1": "Disfrute de lo mejor de {location} con este impresionante {title}. Diseñada con énfasis en la vida interior-exterior, la residencia presenta materiales de alta calidad y abundante luz natural.",
+    "description2": "La cocina de concepto abierto está equipada con electrodomésticos de primera línea y gabinetes personalizados. Retiérese a la suite principal, un santuario de relajación con baño inspirado en spa.",
+    "footer": "© 2025 LuxeEstate Inc. Todos los derechos reservados.",
+    "socialLinks": "Redes Sociales"
+  }
+}

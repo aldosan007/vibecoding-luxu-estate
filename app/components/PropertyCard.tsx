@@ -3,13 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Property } from "../types/property";
+import { useTranslations } from "next-intl";
 
 interface PropertyCardProps {
   property: Property;
-  className?: string; // Optional class name for responsive hiding
+  className?: string;
 }
 
 export default function PropertyCard({ property, className = "" }: PropertyCardProps) {
+  const t = useTranslations("propertyCard");
+
   const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -34,7 +37,7 @@ export default function PropertyCard({ property, className = "" }: PropertyCardP
             <span className="material-icons text-lg">favorite_border</span>
           </button>
           <div className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded z-10 ${property.isRent ? 'bg-mosque/90' : 'bg-nordic-dark/90'}`}>
-            {property.isRent ? 'FOR RENT' : 'FOR SALE'}
+            {property.isRent ? t("forRent") : t("forSale")}
           </div>
         </div>
         <div className="p-4 flex flex-col flex-grow">
