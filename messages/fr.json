@@ -3,7 +3,9 @@
     "buy": "Acheter",
     "rent": "Louer",
     "sell": "Vendre",
-    "savedHomes": "Maisons Sauvegardées"
+    "savedHomes": "Maisons Sauvegardées",
+    "login": "Connexion",
+    "logout": "Déconnexion"
   },
   "home": {
     "heroTitle": "Trouvez votre",

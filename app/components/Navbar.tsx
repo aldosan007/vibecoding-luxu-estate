@@ -53,7 +53,7 @@ export default async function Navbar() {
               <div className="flex items-center gap-4 pl-2 border-l border-nordic-dark/10 ml-2">
                 <form action={signOut}>
                   <button type="submit" className="text-sm font-medium text-nordic-dark/70 hover:text-nordic-dark transition-colors">
-                    Log out
+                    {t("logout")}
                   </button>
                 </form>
                 <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all relative">
@@ -69,7 +69,7 @@ export default async function Navbar() {
             ) : (
               <div className="flex items-center pl-2 border-l border-nordic-dark/10 ml-2">
                 <Link href="/login" className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors">
-                  Login
+                  {t("login")}
                 </Link>
               </div>
             )}

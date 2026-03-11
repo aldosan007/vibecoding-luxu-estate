@@ -3,7 +3,9 @@
     "buy": "Buy",
     "rent": "Rent",
     "sell": "Sell",
-    "savedHomes": "Saved Homes"
+    "savedHomes": "Saved Homes",
+    "login": "Login",
+    "logout": "Log out"
   },
   "home": {
     "heroTitle": "Find your",
