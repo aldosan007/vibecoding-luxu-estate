@@ -3,10 +3,14 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import LanguageSelector from "./LanguageSelector";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/app/login/actions";
 
 export default async function Navbar() {
   const t = await getTranslations("navbar");
   const locale = await getLocale();
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
@@ -45,17 +49,30 @@ export default async function Navbar() {
               <span className="material-icons">notifications_none</span>
               <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light"></span>
             </button>
-            <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2">
-              <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all relative">
-                <Image
-                  alt="Profile"
-                  className="object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAWhQZ663Bd08kmzjbOPmUk4UIxYooNONShMEFXLR-DtmVi6Oz-TiaY77SPwFk7g0OobkeZEOMvt6v29mSOD0Xm2g95WbBG3ZjWXmiABOUwGU0LOySRfVDo-JTXQ0-gtwjWxbmue0qDm91m-zEOEZwAW6iRFB1qC1bAU-wkjxm67Sbztq8w7srHkFT9bVEC86qG-FzhOBTomhAurNRmx9l8Yfqabk328NfdKuVLckgCdaPsNFE3yN65MeoRi05GA_gXIMwG4YDIeA"
-                  fill
-                  sizes="36px"
-                />
+            {user ? (
+              <div className="flex items-center gap-4 pl-2 border-l border-nordic-dark/10 ml-2">
+                <form action={signOut}>
+                  <button type="submit" className="text-sm font-medium text-nordic-dark/70 hover:text-nordic-dark transition-colors">
+                    Log out
+                  </button>
+                </form>
+                <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all relative">
+                  <Image
+                    alt="Profile"
+                    className="object-cover"
+                    src={user.user_metadata?.avatar_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuCAWhQZ663Bd08kmzjbOPmUk4UIxYooNONShMEFXLR-DtmVi6Oz-TiaY77SPwFk7g0OobkeZEOMvt6v29mSOD0Xm2g95WbBG3ZjWXmiABOUwGU0LOySRfVDo-JTXQ0-gtwjWxbmue0qDm91m-zEOEZwAW6iRFB1qC1bAU-wkjxm67Sbztq8w7srHkFT9bVEC86qG-FzhOBTomhAurNRmx9l8Yfqabk328NfdKuVLckgCdaPsNFE3yN65MeoRi05GA_gXIMwG4YDIeA"}
+                    fill
+                    sizes="36px"
+                  />
+                </div>
               </div>
-            </button>
+            ) : (
+              <div className="flex items-center pl-2 border-l border-nordic-dark/10 ml-2">
+                <Link href="/login" className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors">
+                  Login
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>

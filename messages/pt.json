@@ -92,5 +92,16 @@
     "description2": "A cozinha de conceito aberto está equipada com eletrodomésticos de ponta e armários personalizados. Refugie-se na suíte principal, um santuário de relaxamento com banheiro inspirado em spa.",
     "footer": "© 2025 LuxeEstate Inc. Todos os direitos reservados.",
     "socialLinks": "Links Sociais"
+  },
+  "login": {
+    "title": "Bem-vindo ao LuxeEstate",
+    "subtitle": "Desbloqueie propriedades exclusivas em todo o mundo.",
+    "google": "Continuar com o Google",
+    "github": "Continuar com o GitHub",
+    "noAccount": "Não tem uma conta?",
+    "signup": "Inscreva-se",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos de Serviço",
+    "help": "Centro de Ajuda"
   }
 }

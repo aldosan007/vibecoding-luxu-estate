@@ -92,5 +92,16 @@
     "description2": "La cuisine ouverte est équipée d’appareils haut de gamme et de placards sur mesure. Retirez-vous dans la suite principale, un sanctuaire de relaxation avec une salle de bain inspirée du spa.",
     "footer": "© 2025 LuxeEstate Inc. Tous droits réservés.",
     "socialLinks": "Réseaux Sociaux"
+  },
+  "login": {
+    "title": "Bienvenue sur LuxeEstate",
+    "subtitle": "Débloquez des propriétés exclusives dans le monde entier.",
+    "google": "Continuer avec Google",
+    "github": "Continuer avec GitHub",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "signup": "S'inscrire",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "help": "Centre d'aide"
   }
 }
