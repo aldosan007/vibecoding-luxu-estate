@@ -13,7 +13,17 @@ interface UserRow {
   created_at: string;
 }
 
-export default function AdminUserList({ users }: { users: UserRow[] }) {
+export default function AdminUserList({ 
+  users, 
+  totalUsers = 0, 
+  currentPage = 1, 
+  pageSize = 10 
+}: { 
+  users: UserRow[];
+  totalUsers?: number;
+  currentPage?: number;
+  pageSize?: number;
+}) {
   const [isPending, startTransition] = useTransition();
   const [updating, setUpdating] = useState<string | null>(null);
   const [localRoles, setLocalRoles] = useState<Record<string, string>>(
@@ -39,6 +49,8 @@ export default function AdminUserList({ users }: { users: UserRow[] }) {
       }
     });
   }
+
+  const totalPages = Math.ceil(totalUsers / pageSize);
 
   return (
     <>
@@ -189,25 +201,36 @@ export default function AdminUserList({ users }: { users: UserRow[] }) {
           <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
             <div>
               <p className="text-sm text-nordic/60 dark:text-gray-400">
-                Showing <span className="font-medium text-nordic dark:text-white">1</span> to <span className="font-medium text-nordic dark:text-white">{users.length}</span> of <span className="font-medium text-nordic dark:text-white">{users.length}</span> users
+                Showing <span className="font-medium text-nordic dark:text-white">{(currentPage - 1) * pageSize + 1}</span> to <span className="font-medium text-nordic dark:text-white">{Math.min(currentPage * pageSize, totalUsers)}</span> of <span className="font-medium text-nordic dark:text-white">{totalUsers}</span> users
               </p>
             </div>
             <div>
               <nav aria-label="Pagination" className="relative z-0 inline-flex rounded-md shadow-none -space-x-px">
-                <a className="relative inline-flex items-center px-2 py-2 rounded-l-md text-sm font-medium text-nordic/50 hover:text-primary transition-colors" href="#">
-                  <span className="sr-only">Previous</span>
-                  <span className="material-icons text-xl">chevron_left</span>
-                </a>
+                {currentPage > 1 ? (
+                  <Link href={`/admin/users?page=${currentPage - 1}`} className="relative inline-flex items-center px-2 py-2 rounded-l-md text-sm font-medium text-nordic/50 hover:text-primary transition-colors">
+                    <span className="sr-only">Previous</span>
+                    <span className="material-icons text-xl">chevron_left</span>
+                  </Link>
+                ) : (
+                  <button disabled className="relative inline-flex items-center px-2 py-2 rounded-l-md text-sm font-medium text-nordic/30 disabled:opacity-50">
+                    <span className="sr-only">Previous</span>
+                    <span className="material-icons text-xl">chevron_left</span>
+                  </button>
+                )}
                 <a aria-current="page" className="z-10 bg-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-md mx-1 shadow-sm" href="#">
-                  1
+                  {currentPage}
                 </a>
-                <a className="bg-transparent text-nordic/70 hover:bg-white hover:text-primary relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-md mx-1 transition-colors" href="#">
-                  2
-                </a>
-                <a className="relative inline-flex items-center px-2 py-2 rounded-r-md text-sm font-medium text-nordic/50 hover:text-primary transition-colors" href="#">
-                  <span className="sr-only">Next</span>
-                  <span className="material-icons text-xl">chevron_right</span>
-                </a>
+                {currentPage < totalPages ? (
+                  <Link href={`/admin/users?page=${currentPage + 1}`} className="relative inline-flex items-center px-2 py-2 rounded-r-md text-sm font-medium text-nordic/50 hover:text-primary transition-colors">
+                    <span className="sr-only">Next</span>
+                    <span className="material-icons text-xl">chevron_right</span>
+                  </Link>
+                ) : (
+                  <button disabled className="relative inline-flex items-center px-2 py-2 rounded-r-md text-sm font-medium text-nordic/30 disabled:opacity-50">
+                    <span className="sr-only">Next</span>
+                    <span className="material-icons text-xl">chevron_right</span>
+                  </button>
+                )}
               </nav>
             </div>
           </div>

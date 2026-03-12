@@ -3,16 +3,24 @@ import AdminUserList from "../components/AdminUserList";
 
 export const metadata = { title: "Users Directory – Admin | LuxeEstate" };
 
-export default async function AdminUsersPage() {
+export default async function AdminUsersPage(props: {
+  searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+  const resolvedParams = await props.searchParams;
+  const page = parseInt(resolvedParams.page || "1", 10);
+  const pageSize = 10;
+
   const supabase = await createClient();
 
-  // Query the admin_users_view which joins user_roles with auth.users metadata
-  const { data: users, error } = await supabase
+  const { data: users, count, error } = await supabase
     .from("admin_users_view")
-    .select("user_id, role, email, full_name, avatar_url, created_at")
-    .order("created_at", { ascending: false });
+    .select("user_id, role, email, full_name, avatar_url, created_at", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range((page - 1) * pageSize, page * pageSize - 1);
 
   if (error) console.error("Error fetching users:", error.message);
+
+  const totalUsers = count || 0;
 
   const userRows =
     users?.map((u) => ({
@@ -26,7 +34,7 @@ export default async function AdminUsersPage() {
 
   return (
     <>
-      <AdminUserList users={userRows} />
+      <AdminUserList users={userRows} totalUsers={totalUsers} currentPage={page} pageSize={pageSize} />
     </>
   );
 }

@@ -3,17 +3,29 @@ import Link from "next/link";
 
 export const metadata = { title: "Properties Dashboard – Admin | LuxeEstate" };
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+  const resolvedParams = await searchParams;
+  const page = parseInt(resolvedParams.page || "1", 10);
+  const pageSize = 10;
+  
   const supabase = await createClient();
 
-  const { data: properties } = await supabase
+  // Fetch paginated properties with exact count
+  const { data: properties, count } = await supabase
     .from("properties")
-    .select("*")
-    .order("created_at", { ascending: false });
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range((page - 1) * pageSize, page * pageSize - 1);
 
-  const totalListings = properties?.length || 0;
+  const totalListings = count || 0;
   const activeProperties = totalListings > 0 ? Math.floor(totalListings * 0.8) : 0;
   const pendingSale = totalListings - activeProperties;
+  
+  const totalPages = Math.ceil(totalListings / pageSize);
 
   const { data: { user } } = await supabase.auth.getUser();
 
@@ -24,8 +36,8 @@ export default async function AdminDashboardPage() {
           <div className="flex justify-between h-16">
             <div className="flex">
               <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-lg">L</div>
-                <span className="font-bold text-xl tracking-tight text-nordic dark:text-white">LuxeEstate</span>
+                <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-lg">H</div>
+                <span className="font-bold text-xl tracking-tight text-nordic dark:text-white">Haven</span>
               </Link>
               <div className="hidden md:ml-10 md:flex md:space-x-8">
                 <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-primary text-sm font-medium text-nordic dark:text-white" href="/admin">
@@ -35,7 +47,10 @@ export default async function AdminDashboardPage() {
                   Listings
                 </Link>
                 <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-primary hover:border-primary/30 transition-colors dark:text-gray-400" href="/admin/users">
-                  Users
+                  Tenants
+                </Link>
+                <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-primary hover:border-primary/30 transition-colors dark:text-gray-400" href="#">
+                  Finance
                 </Link>
               </div>
             </div>
@@ -45,8 +60,8 @@ export default async function AdminDashboardPage() {
               </button>
               <div className="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-700">
                 <div className="flex flex-col items-end hidden sm:flex">
-                  <span className="text-sm font-semibold text-nordic dark:text-white">{user?.user_metadata?.full_name || "Admin"}</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Administrator</span>
+                  <span className="text-sm font-semibold text-nordic dark:text-white">{user?.user_metadata?.full_name || "Alex Morgan"}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Premium Agent</span>
                 </div>
                 <div className="h-9 w-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-white dark:ring-primary/20 cursor-pointer">
                   <img 
@@ -178,11 +193,27 @@ export default async function AdminDashboardPage() {
 
           <div className="px-6 py-4 border-t border-gray-100 dark:border-primary/20 flex items-center justify-between bg-gray-50/50 dark:bg-primary/5">
             <div className="text-sm text-gray-500 dark:text-gray-400">
-              Showing <span className="font-medium text-nordic dark:text-white">1</span> to <span className="font-medium text-nordic dark:text-white">{Math.min(5, properties?.length || 0)}</span> of <span className="font-medium text-nordic dark:text-white">{properties?.length || 0}</span> results
+              Showing <span className="font-medium text-nordic dark:text-white">{(page - 1) * pageSize + 1}</span> to <span className="font-medium text-nordic dark:text-white">{Math.min(page * pageSize, totalListings)}</span> of <span className="font-medium text-nordic dark:text-white">{totalListings}</span> results
             </div>
             <div className="flex gap-2">
-              <button disabled className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-primary/20 disabled:opacity-50">Previous</button>
-              <button className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-primary/20">Next</button>
+              {page > 1 ? (
+                <Link href={`/admin?page=${page - 1}`} className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-primary/20 transition-colors">
+                  Previous
+                </Link>
+              ) : (
+                <button disabled className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 disabled:opacity-50">
+                  Previous
+                </button>
+              )}
+              {page < totalPages ? (
+                <Link href={`/admin?page=${page + 1}`} className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-primary/20 transition-colors">
+                  Next
+                </Link>
+              ) : (
+                <button disabled className="px-3 py-1 text-sm border border-gray-200 dark:border-primary/30 rounded-md text-gray-600 dark:text-gray-300 disabled:opacity-50">
+                  Next
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -190,7 +221,7 @@ export default async function AdminDashboardPage() {
 
       <footer className="mt-auto border-t border-gray-200 dark:border-primary/20 bg-white dark:bg-[#152e2a]">
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-sm text-gray-400 dark:text-gray-500">© 2026 LuxeEstate Property Management. All rights reserved.</p>
+          <p className="text-center text-sm text-gray-400 dark:text-gray-500">© 2026 Haven Property Management. All rights reserved.</p>
         </div>
       </footer>
     </>
