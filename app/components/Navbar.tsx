@@ -12,6 +12,17 @@ export default async function Navbar() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
+  // Check if the user has admin role
+  let isAdmin = false;
+  if (user) {
+    const { data: roleRow } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .single();
+    isAdmin = roleRow?.role === "admin";
+  }
+
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,6 +62,15 @@ export default async function Navbar() {
             </button>
             {user ? (
               <div className="flex items-center gap-4 pl-2 border-l border-nordic-dark/10 ml-2">
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    className="flex items-center gap-1.5 text-sm font-medium text-mosque hover:opacity-75 transition-opacity"
+                  >
+                    <span className="material-icons text-[18px]">dashboard</span>
+                    Dashboard
+                  </Link>
+                )}
                 <form action={signOut}>
                   <button type="submit" className="text-sm font-medium text-nordic-dark/70 hover:text-nordic-dark transition-colors">
                     {t("logout")}
