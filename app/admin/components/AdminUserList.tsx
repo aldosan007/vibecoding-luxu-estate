@@ -54,36 +54,6 @@ export default function AdminUserList({
 
   return (
     <>
-      <nav className="bg-card-white border-b border-nordic/5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between h-16">
-          <div className="flex items-center gap-12">
-            <Link href="/" className="flex-shrink-0 flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary text-2xl">apartment</span>
-              <span className="font-bold text-lg text-nordic tracking-tight">LuxeEstate</span>
-            </Link>
-            <div className="hidden md:flex space-x-8">
-              <Link className="text-nordic/60 hover:text-primary px-1 py-2 text-sm font-medium transition-colors" href="/admin">Dashboard</Link>
-              <Link className="text-nordic/60 hover:text-primary px-1 py-2 text-sm font-medium transition-colors" href="/admin/properties">Listings</Link>
-              <span className="text-primary border-b-2 border-primary px-1 py-2 text-sm font-medium">Users</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-5">
-            <button className="text-nordic/60 hover:text-primary transition-colors">
-              <span className="material-symbols-outlined text-xl">search</span>
-            </button>
-            <button className="text-nordic/60 hover:text-primary transition-colors relative">
-              <span className="material-symbols-outlined text-xl">notifications</span>
-              <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
-            </button>
-            <button className="flex items-center gap-2 ml-2">
-              <div className="h-8 w-8 rounded-full bg-nordic/10 flex items-center justify-center overflow-hidden border border-nordic/10">
-                <span className="material-symbols-outlined text-nordic/60 text-lg">person</span>
-              </div>
-            </button>
-          </div>
-        </div>
-      </nav>
-
       <header className="w-full pt-8 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
@@ -97,8 +67,8 @@ export default function AdminUserList({
               </div>
               <input className="block w-full pl-10 pr-3 py-2.5 border-none rounded-lg bg-white dark:bg-gray-800 text-nordic dark:text-white shadow-soft placeholder-nordic/30 focus:ring-2 focus:ring-primary focus:bg-white transition-all text-sm" placeholder="Search by name, email..." type="text"/>
             </div>
-            <button className="inline-flex items-center justify-center px-4 py-2.5 border border-primary text-sm font-medium rounded-lg text-primary bg-transparent hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors whitespace-nowrap">
-              <span className="material-icons text-lg mr-2">add</span>
+            <button className="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-primary/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap">
+              <span className="material-icons text-base">add</span>
               Add User
             </button>
           </div>

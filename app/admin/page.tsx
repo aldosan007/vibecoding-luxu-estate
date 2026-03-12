@@ -31,51 +31,6 @@ export default async function AdminDashboardPage({
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-white dark:bg-[#152e2a] border-b border-primary/10 dark:border-primary/20 backdrop-blur-md bg-opacity-90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex">
-              <Link href="/" className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-lg">H</div>
-                <span className="font-bold text-xl tracking-tight text-nordic dark:text-white">Haven</span>
-              </Link>
-              <div className="hidden md:ml-10 md:flex md:space-x-8">
-                <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-primary text-sm font-medium text-nordic dark:text-white" href="/admin">
-                  Dashboard
-                </Link>
-                <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-primary hover:border-primary/30 transition-colors dark:text-gray-400" href="/admin/properties">
-                  Listings
-                </Link>
-                <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-primary hover:border-primary/30 transition-colors dark:text-gray-400" href="/admin/users">
-                  Tenants
-                </Link>
-                <Link className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-primary hover:border-primary/30 transition-colors dark:text-gray-400" href="#">
-                  Finance
-                </Link>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="p-2 rounded-full text-gray-400 hover:text-primary hover:bg-primary/5 transition-colors">
-                <span className="material-icons text-xl">notifications_none</span>
-              </button>
-              <div className="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-700">
-                <div className="flex flex-col items-end hidden sm:flex">
-                  <span className="text-sm font-semibold text-nordic dark:text-white">{user?.user_metadata?.full_name || "Alex Morgan"}</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Premium Agent</span>
-                </div>
-                <div className="h-9 w-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-white dark:ring-primary/20 cursor-pointer">
-                  <img 
-                    alt="User profile" 
-                    className="h-full w-full object-cover" 
-                    src={user?.user_metadata?.avatar_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDOGZK5Jq_Tqk2BeXWfDxdvC2hZTk8NkXNHZOtopr3wzo5wRJePwR6Et_adclI555nmrESUtcgsw4X_Ma93qr0_RpbhJZUwJoP9VlTB7WwH1rht3HXqwi_zi2VLEQKYYZaBo4jhEYrPpHFoX77JHQvI8E2FYvsCWf_zJATSQfBVzGa4e3uMQrTLGzBJZI0D3dpIcWbedg_0ArvWQZGCyPR8Xq5oTrWnb7D7Ge2geZrlnGgv7Fy_lu3486yJYbQ7Z2nt6HyEeUrDwrk"}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
-
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
