@@ -1,6 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import AdminSidebar from "./components/AdminSidebar";
 
 export const metadata = {
   title: "Admin Dashboard – LuxeEstate",
@@ -27,13 +26,8 @@ export default async function AdminLayout({
   if (!roleRow || roleRow.role !== "admin") redirect("/");
 
   return (
-    <div className="min-h-screen flex bg-[#0f1f1c]">
-      <AdminSidebar user={user} />
-      <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
-        <main className="flex-1 overflow-y-auto bg-background-light p-8">
-          {children}
-        </main>
-      </div>
+    <div className="min-h-screen flex flex-col">
+      {children}
     </div>
   );
 }

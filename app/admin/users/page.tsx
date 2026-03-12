@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
-import UserRoleTable from "../components/UserRoleTable";
+import AdminUserList from "../components/AdminUserList";
 
-export const metadata = { title: "Users – Admin | LuxeEstate" };
+export const metadata = { title: "Users Directory – Admin | LuxeEstate" };
 
 export default async function AdminUsersPage() {
   const supabase = await createClient();
@@ -25,15 +25,8 @@ export default async function AdminUsersPage() {
     })) ?? [];
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-nordic-dark">Users</h1>
-        <p className="text-nordic-dark/60 text-sm mt-1">
-          {userRows.length} registered user{userRows.length !== 1 ? "s" : ""}.
-          Change roles from the dropdown.
-        </p>
-      </div>
-      <UserRoleTable users={userRows} />
-    </div>
+    <>
+      <AdminUserList users={userRows} />
+    </>
   );
 }
