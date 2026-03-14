@@ -3,12 +3,16 @@ import { supabase } from "./supabase";
 export interface Property {
   id: string;
   title: string;
+  description: string | null;
   location: string;
   price: number;
   period: string | null;
   beds: number;
   baths: number;
   area: number;
+  year_built: number | null;
+  parking: number | null;
+  amenities: string[] | null;
   images: string[];
   slug: string | null;
   lat: number | null;

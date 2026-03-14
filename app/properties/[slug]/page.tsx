@@ -31,14 +31,16 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
 
   const images = property.images;
 
-  const amenityList = [
-    t("amenityList.smartHome"),
-    t("amenityList.pool"),
-    t("amenityList.hvac"),
-    t("amenityList.ev"),
-    t("amenityList.gym"),
-    t("amenityList.wineCellar"),
-  ];
+  const amenityList = property.amenities && property.amenities.length > 0 
+    ? property.amenities 
+    : [
+      t("amenityList.smartHome"),
+      t("amenityList.pool"),
+      t("amenityList.hvac"),
+      t("amenityList.ev"),
+      t("amenityList.gym"),
+      t("amenityList.wineCellar"),
+    ];
 
   return (
     <>
@@ -108,7 +110,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
           <div className="lg:col-span-8 lg:row-start-2 -mt-8 space-y-8">
             <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5">
               <h2 className="text-lg font-semibold mb-6 text-nordic">{t("propertyFeatures")}</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">square_foot</span>
                   <span className="text-xl font-bold text-nordic">{property.area}</span>
@@ -126,21 +128,34 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
                   <span className="material-icons text-mosque text-2xl mb-2">directions_car</span>
-                  <span className="text-xl font-bold text-nordic">2</span>
+                  <span className="text-xl font-bold text-nordic">{property.parking ?? 0}</span>
                   <span className="text-xs uppercase tracking-wider text-nordic/50">{t("garage")}</span>
                 </div>
+                {property.year_built && (
+                  <div className="flex flex-col items-center justify-center p-4 bg-mosque/5 rounded-lg border border-mosque/10">
+                    <span className="material-icons text-mosque text-2xl mb-2">calendar_today</span>
+                    <span className="text-xl font-bold text-nordic">{property.year_built}</span>
+                    <span className="text-xs uppercase tracking-wider text-nordic/50">Built</span>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="bg-white p-8 rounded-xl shadow-sm border border-mosque/5">
               <h2 className="text-lg font-semibold mb-4 text-nordic">{t("aboutHome")}</h2>
-              <div className="prose prose-slate max-w-none text-nordic/70 leading-relaxed">
-                <p className="mb-4">
-                  {t("description1", { location: property.location, title: property.title })}
-                </p>
-                <p>
-                  {t("description2")}
-                </p>
+              <div className="prose prose-slate max-w-none text-nordic/70 leading-relaxed whitespace-pre-wrap">
+                {property.description ? (
+                  <p>{property.description}</p>
+                ) : (
+                  <>
+                    <p className="mb-4">
+                      {t("description1", { location: property.location, title: property.title })}
+                    </p>
+                    <p>
+                      {t("description2")}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
