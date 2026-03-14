@@ -77,7 +77,8 @@ export async function getMarketProperties(
 
   if (filters) {
     if (filters.q) {
-      query = query.or(`title.ilike.%${filters.q}%,location.ilike.%${filters.q}%`);
+      const searchTerm = `%${filters.q}%`;
+      query = query.or(`title.ilike.${searchTerm},location.ilike.${searchTerm},description.ilike.${searchTerm}`);
     }
     if (filters.tag && filters.tag !== 'All') {
       query = query.eq('tag', filters.tag);
