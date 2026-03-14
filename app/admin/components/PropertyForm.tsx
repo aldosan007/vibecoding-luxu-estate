@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createProperty, updateProperty, uploadPropertyImages } from "../properties/actions";
 import { Property } from "@/lib/properties";
 import Link from "next/link";
+import LazyMap from "@/components/LazyMap";
 
 export default function PropertyForm({ property }: { property?: Property }) {
   const router = useRouter();
@@ -24,8 +25,8 @@ export default function PropertyForm({ property }: { property?: Property }) {
   const [yearBuilt, setYearBuilt] = useState<number | string>(property?.year_built || "");
   const [parking, setParking] = useState<number | string>(property?.parking || "");
   const [amenities, setAmenities] = useState(property?.amenities?.join(", ") || "");
-  const [lat, setLat] = useState<number | string>(property?.lat || "");
-  const [lng, setLng] = useState<number | string>(property?.lng || "");
+  const [lat, setLat] = useState<number | string>(property?.lat ?? "");
+  const [lng, setLng] = useState<number | string>(property?.lng ?? "");
 
   const [existingImages, setExistingImages] = useState<string[]>(property?.images || []);
   const [newFiles, setNewFiles] = useState<File[]>([]);
@@ -393,6 +394,16 @@ export default function PropertyForm({ property }: { property?: Property }) {
                   />
                 </div>
               </div>
+
+              {lat !== "" && lng !== "" && !isNaN(Number(lat)) && !isNaN(Number(lng)) && (
+                <div className="mt-4 rounded-lg overflow-hidden border border-gray-100 shadow-sm">
+                  <LazyMap 
+                    locationString={location} 
+                    lat={Number(lat)} 
+                    lng={Number(lng)} 
+                  />
+                </div>
+              )}
             </div>
           </div>
 

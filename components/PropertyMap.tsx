@@ -1,6 +1,6 @@
 "use client";
 
-import { MapContainer, TileLayer, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useEffect, useState } from 'react';
@@ -14,6 +14,14 @@ const customIcon = new L.DivIcon({
   iconSize: [32, 32],
   iconAnchor: [16, 32],
 });
+
+function RecenterAutomatically({ lat, lng }: { lat: number; lng: number }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView([lat, lng]);
+  }, [lat, lng, map]);
+  return null;
+}
 
 interface PropertyMapProps {
   locationString: string; 
@@ -33,6 +41,7 @@ export default function PropertyMap({ locationString, lat, lng }: PropertyMapPro
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
         <Marker position={position} icon={customIcon} />
+        {lat && lng && <RecenterAutomatically lat={lat} lng={lng} />}
       </MapContainer>
       <a
         href={`https://maps.google.com/?q=${encodeURIComponent(locationString)}`}
