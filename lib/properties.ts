@@ -20,6 +20,7 @@ export interface Property {
   tag: string | null;
   is_rent: boolean;
   is_featured: boolean;
+  is_active: boolean;
   created_at: string;
 }
 
@@ -38,6 +39,7 @@ export async function getFeaturedProperties(): Promise<Property[]> {
     .from("properties")
     .select("*")
     .eq("is_featured", true)
+    .eq("is_active", true)
     .order("created_at", { ascending: true })
     .limit(2);
 
@@ -70,6 +72,7 @@ export async function getMarketProperties(
     .from("properties")
     .select("*", { count: "exact" })
     .eq("is_featured", false)
+    .eq("is_active", true)
     .order("created_at", { ascending: true });
 
   if (filters) {
@@ -123,6 +126,7 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
     .from("properties")
     .select("*")
     .eq("slug", slug)
+    .eq("is_active", true)
     .single();
 
   if (error) {

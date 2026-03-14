@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { togglePropertyStatus } from "./properties/actions";
 
 export const metadata = { title: "Properties Dashboard – Admin | LuxeEstate" };
 
@@ -22,8 +23,15 @@ export default async function AdminDashboardPage({
     .range((page - 1) * pageSize, page * pageSize - 1);
 
   const totalListings = count || 0;
-  const activeProperties = totalListings > 0 ? Math.floor(totalListings * 0.8) : 0;
-  const pendingSale = totalListings - activeProperties;
+  
+  // Count active properties correctly from DB
+  const { count: activeCount } = await supabase
+    .from("properties")
+    .select("*", { count: "exact", head: true })
+    .eq("is_active", true);
+
+  const activeProperties = activeCount || 0;
+  const inactiveProperties = totalListings - activeProperties;
   
   const totalPages = Math.ceil(totalListings / pageSize);
 
@@ -68,11 +76,11 @@ export default async function AdminDashboardPage({
           </div>
           <div className="bg-white dark:bg-[#152e2a] p-5 rounded-xl border border-primary/10 shadow-sm flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Pending Sale</p>
-              <p className="text-2xl font-bold text-nordic dark:text-white mt-1">{pendingSale}</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Inactive Listings</p>
+              <p className="text-2xl font-bold text-nordic dark:text-white mt-1">{inactiveProperties}</p>
             </div>
             <div className="h-10 w-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
-              <span className="material-icons">pending</span>
+              <span className="material-icons">visibility_off</span>
             </div>
           </div>
         </div>
@@ -115,33 +123,36 @@ export default async function AdminDashboardPage({
                   <div className="text-xs text-gray-400">{p.is_rent ? `Monthly: $${Number(p.price).toLocaleString()}` : "For Sale"}</div>
                 </div>
 
-                <div className="col-span-6 md:col-span-2">
-                  {isPending ? (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mr-1.5"></span>
-                      Pending
-                    </span>
-                  ) : isSold ? (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-500 mr-1.5"></span>
-                      Sold
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
-                      Active
-                    </span>
-                  )}
-                </div>
+                  <div className="col-span-6 md:col-span-2">
+                    {p.is_active ? (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-hint-green text-primary border border-primary/10">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5"></span>
+                        Active
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gray-500 mr-1.5"></span>
+                        Inactive
+                      </span>
+                    )}
+                  </div>
 
-                <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                  <Link href={`/admin/properties/${p.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all tooltip-trigger" title="Edit Property">
-                    <span className="material-icons text-xl">edit</span>
-                  </Link>
-                  <button className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all tooltip-trigger" title="Delete Property">
-                    <span className="material-icons text-xl">delete_outline</span>
-                  </button>
-                </div>
+                  <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
+                    <Link href={`/admin/properties/${p.id}/edit`} className="p-2 rounded-lg text-gray-400 hover:text-primary hover:bg-hint-green/30 transition-all tooltip-trigger" title="Edit Property">
+                      <span className="material-icons text-xl">edit</span>
+                    </Link>
+                    <form action={togglePropertyStatus.bind(null, p.id, !p.is_active)}>
+                      <button 
+                        type="submit"
+                        className={`p-2 rounded-lg transition-all tooltip-trigger ${p.is_active ? 'text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20' : 'text-primary hover:bg-hint-green/30'}`} 
+                        title={p.is_active ? "Deactivate Property" : "Activate Property"}
+                      >
+                        <span className="material-icons text-xl">
+                          {p.is_active ? "visibility_off" : "visibility"}
+                        </span>
+                      </button>
+                    </form>
+                  </div>
               </div>
             );
           })}
